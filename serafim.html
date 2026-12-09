@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Серафим Пацерук | Ментор стратегических решений</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f1b2d;
+  --navy-2:#16243a;
+  --slate:#3d4f63;
+  --slate-light:#6b7c93;
+  --gold:#C9A84C;
+  --gold-soft:#d8c27a;
+  --teal:#2aa7a0;
+  --bg:#0a111c;
+  --card:#121d2f;
+  --line:rgba(201,168,76,.18);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:#e8edf4;background:var(--bg);
+  -webkit-font-smoothing:antialiased;line-height:1.55;
+}
+a{color:var(--gold-soft);text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  background:rgba(10,17,28,.82);border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-weight:700;letter-spacing:.04em;font-size:15px;color:#f2f5f9}
+.logo span{color:var(--gold)}
+nav a{color:var(--slate-light);font-size:14px;font-weight:500;margin-left:26px;transition:color .25s}
+nav a:hover{color:var(--gold)}
+.menu{display:none;background:none;border:none;color:#f2f5f9;font-size:26px;cursor:pointer}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  overflow:hidden;background:var(--navy);
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(900px 520px at 78% 12%, rgba(201,168,76,.14), transparent 60%),
+    radial-gradient(700px 460px at 12% 90%, rgba(42,167,160,.10), transparent 60%),
+    linear-gradient(160deg,var(--navy) 0%,var(--bg) 100%);
+}
+.hero-grid{
+  position:absolute;inset:0;z-index:0;opacity:.35;
+  background-image:linear-gradient(rgba(201,168,76,.045) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(201,168,76,.045) 1px, transparent 1px);
+  background-size:48px 48px;mask-image:radial-gradient(circle at 50% 40%, #000 30%, transparent 75%);
+}
+.hero-inner{position:relative;z-index:2;padding:110px 0 90px;max-width:640px}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:24px;
+}
+.hero-tag::before{content:"";width:30px;height:1px;background:var(--gold)}
+h1{font-size:clamp(34px,5.4vw,64px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:22px}
+h1 .gold{color:var(--gold)}
+.hero-sub{font-size:clamp(16px,2vw,20px);color:var(--slate-light);max-width:520px;margin-bottom:34px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 30px;border-radius:6px;font-weight:600;font-size:15px;
+  border:1px solid var(--line);cursor:pointer;transition:transform .2s,background .25s,border-color .25s;
+}
+.btn-primary{background:var(--gold);color:#14110a;border-color:var(--gold)}
+.btn-primary:hover{transform:translateY(-2px);background:var(--gold-soft)}
+.btn-ghost{background:transparent;color:#e8edf4}
+.btn-ghost:hover{background:var(--navy-2);border-color:var(--gold)}
+.hero-scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:var(--slate-light);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.hero-scroll .line{display:block;width:1px;height:34px;background:var(--line);margin:8px auto 0}
+
+/* ---------- sections ---------- */
+section{padding:96px 0}
+.sec-head{max-width:640px;margin-bottom:56px}
+.kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px}
+.sec-head h2{font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-.015em;color:#f6f8fb;margin-bottom:16px}
+.sec-head p{color:var(--slate-light);font-size:17px}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
+.about-num{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.num-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.num-card b{display:block;font-size:30px;font-weight:800;color:var(--gold);letter-spacing:-.01em}
+.num-card span{font-size:13px;color:var(--slate-light);margin-top:6px;display:block}
+.about-photo{
+  position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  aspect-ratio:3/4;min-height:420px;
+  background:linear-gradient(135deg,var(--navy-2),var(--bg));
+}
+.about-photo .frame{position:absolute;inset:0;display:flex;align-items:flex-end;padding:26px}
+.about-photo .frame span{font-size:14px;color:#cfd8e4;font-weight:500}
+
+/* ---------- expertise ---------- */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;
+  transition:transform .3s,border-color .3s,box-shadow .3s;opacity:0;transform:translateY(24px);
+}
+.card.show{opacity:1;transform:none}
+.card .ico{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:22px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:12px;color:#f2f5f9}
+.card p{font-size:14.5px;color:var(--slate-light)}
+.card.gs{border-left:2px solid var(--gold)}
+.card.te{border-left:2px solid var(--teal)}
+
+/* ---------- cases ---------- */
+.cases{display:flex;flex-direction:column;gap:30px}
+.case{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px;
+  display:grid;grid-template-columns:110px 1fr;gap:26px;align-items:start;
+}
+.case .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:14px}
+.case h3{font-size:20px;font-weight:700;margin-bottom:14px;color:#f2f5f9}
+.case .row{font-size:14.5px;color:var(--slate-light);margin-bottom:10px}
+.case .row b{display:inline-block;min-width:92px;color:var(--gold-soft);font-weight:600}
+.case .num{font-size:15px;font-weight:700;color:var(--gold)}
+
+/* ---------- testimonials ---------- */
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.tq{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px;
+  position:relative;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s;
+}
+.tq.show{opacity:1;transform:none}
+.tq::before{content:"C";position:absolute;top:16px;left:22px;font-size:64px;line-height:1;color:var(--gold);opacity:.35;font-family:Georgia,serif}
+.tq p{font-size:15px;color:#dfe7f1;margin-bottom:20px;position:relative;z-index:1}
+.tq .who{display:flex;align-items:center;gap:14px}
+.tq .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--navy-2),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#14110a;flex-shrink:0}
+.tq .av.t2{background:linear-gradient(135deg,var(--navy-2),var(--teal))}
+.tq b{display:block;font-size:15px;color:#f2f5f9}
+.tq span{font-size:13px;color:var(--slate-light)}
+.tq .logo-t{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate-light);border:1px solid var(--line);border-radius:4px;padding:2px 8px}
+
+/* ---------- cta ---------- */
+.cta-bg{
+  position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  background:
+    radial-gradient(640px 320px at 85% -10%, rgba(201,168,76,.16), transparent 60%),
+    linear-gradient(150deg,var(--navy-2),var(--bg));
+}
+.cta-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.cta-bg h2{font-size:clamp(28px,4vw,44px);font-weight:700;margin-bottom:18px;color:#f6f8fb}
+.cta-bg p{color:var(--slate-light);margin-bottom:30px;font-size:16.5px}
+.form{display:flex;flex-direction:column;gap:16px}
+.form input,.form textarea{
+  width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:15px 17px;color:#f2f5f9;font-family:inherit;font-size:15px;outline:none;transition:border-color .25s;
+}
+.form input::placeholder,.form textarea::placeholder{color:var(--slate-light);opacity:.85}
+.form input:focus,.form textarea:focus{border-color:var(--gold)}
+.form textarea{resize:vertical;min-height:92px}
+.form .btn{width:100%;justify-content:center;border:none}
+.note{font-size:12.5px;color:var(--slate-light);margin-top:14px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:46px 0 34px;margin-top:40px}
+.foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px}
+.foot .brand{font-weight:700;font-size:15px;color:#f2f5f9}
+.foot .brand span{color:var(--gold)}
+.foot .links{display:flex;gap:26px;font-size:14px;color:var(--slate-light)}
+.foot .links a:hover{color:var(--gold)}
+.copyright{color:var(--slate-light);font-size:13px;margin-top:26px;text-align:center}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:920px){
+  .about-grid,.cta-grid{grid-template-columns:1fr;gap:40px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .tgrid{grid-template-columns:repeat(2,1fr)}
+  .case{grid-template-columns:1fr;gap:14px}
+  .about-photo{min-height:320px}
+}
+@media (max-width:640px){
+  .cards,.tgrid{grid-template-columns:1fr}
+  .num-card,.case,.tq,.cta-bg{padding:22px}
+  .hero-inner{padding:96px 0 70px}
+  nav{display:none}
+  .menu{display:block}
+  .topbar .wrap{height:60px}
+  .num-card b{font-size:24px}
+  section{padding:72px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto}
+  .card,.tq,.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a href="#hero" class="logo">Serafim Patseruk<span>.</span></a>
+    <nav>
+      <a href="#about">О менторе</a>
+      <a href="#expertise">Экспертиза</a>
+      <a href="#cases">Кейсы</a>
+      <a href="#cta">Заявка</a>
+    </nav>
+    <button class="menu" aria-label="Открыть меню">☰</button>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Hero -->
+  <section id="hero" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="wrap hero-inner reveal show">
+      <span class="hero-tag">Стратегия · Менторинг · Результат</span>
+      <h1>Серафим Пацерук<br><span class="gold">Ментор стратегических решений</span></h1>
+      <p class="hero-sub">Вывожу бизнес на новый уровень — через ясную стратегию и работу с первыми лицами.</p>
+      <a href="#cta" class="btn btn-primary">Записаться на консультацию</a>
+    </div>
+    <div class="hero-scroll">
+      Листая вниз
+      <span class="line"></span>
+    </div>
+  </section>
+
+  <!-- 2. About -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal">
+          <span class="kicker">О менторе</span>
+          <h2>Двадцать лет работы с людьми, которые принимают решения</h2>
+          <p style="color:var(--slate-light);margin-top:18px;font-size:17px">
+            Я не даю готовых ответов — я помогаю увидеть, где именно теряется скорость и
+            прибыль. Работа строится на одном принципе: стратегия имеет цену только тогда,
+            когда она доведена до действия — до календаря, до имени ответственного, до первой
+            цифры в отчёте. Поэтому мои сессии — это не разговоры о будущем, а разбор того,
+            что мешает расти уже в этом квартале.
+          </p>
+          <div class="about-num">
+            <div class="num-card"><b>15+</b><span>лет в стратегии</span></div>
+            <div class="num-card"><b>80+</b><span>реализованных проектов</span></div>
+            <div class="num-card"><b>F500</b><span>опыт с компаниями из Fortune 500</span></div>
+          </div>
+        </div>
+        <div class="about-photo reveal">
+          <div class="frame"><span>Серафим Пацерук · деловой портрет</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Expertise -->
+  <section id="expertise" style="background:var(--navy-2)">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Экспертиза</span>
+        <h2>Четыре направления, где результат измерим</h2>
+        <p>Каждое — с конкретным выходом: документ, план, цифра. Не «обсудили», а «сделали».</p>
+      </div>
+      <div class="cards">
+        <div class="card gs reveal">
+          <div class="ico">◆</div>
+          <h3>Стратегическое планирование</h3>
+          <p>Собираю разрозненные инициативы в один план на 12–18 месяцев с приоритетами, владельцами и контрольными точками. Руководство перестаёт спорить о направлениях и начинает исполнять.</p>
+        </div>
+        <div class="card te reveal">
+          <div class="ico">◇</div>
+          <h3>Менторинг топ-менеджеров</h3>
+          <p>Работа один на один с CEO и директорами: снятие слепых зон, решения под давлением, удержание фокуса на главном. Средний срок до заметного сдвига — 3–4 сессии.</p>
+        </div>
+        <div class="card gs reveal">
+          <div class="ico">◆</div>
+          <h3>Антикризисные решения</h3>
+          <p>Когда выручка падает быстрее, чем обновляется прогноз, — быстрый разбор структуры затрат и денежных потоков. Первые меры в первые 10 дней, стабилизация за квартал.</p>
+        </div>
+        <div class="card te reveal">
+          <div class="ico">◇</div>
+          <h3>Масштабирование бизнеса</h3>
+          <p>Перевод компании из режима «герои тянут» в режим «система работает»: оргструктура, управленческий учёт, найм под рост, а не под пожар. Рост без потери маржи.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Cases -->
+  <section id="cases">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Кейсы</span>
+        <h2>Три проекта. Без имён — с цифрами</h2>
+        <p>Формат один: что было, что сделали, что изменилось. Конфиденциальность клиентов не нарушается.</p>
+      </div>
+      <div class="cases">
+        <div class="case reveal">
+          <div>
+            <div class="tag">B2B · промышленность</div>
+            <h3>Потерянный рост в зрелом сегменте</h3>
+          </div>
+          <div class="reveal">
+            <div class="row"><b>Задача</b>Выручка трёх лет подряд в пределах ±2% при растущем рынке.</div>
+            <div class="row"><b>Решение</b>Срез 14 продуктовых линий до 6 по маржинальности; пересборка ценового коридора и условий отсрочки.</div>
+            <div class="row"><b>Результат</b><span class="num">+23% выручки</span> за 9 месяцев, валовая маржа +4,1 п.п.</div>
+          </div>
+        </div>
+        <div class="case reveal">
+          <div>
+            <div class="tag">SaaS · enterprise</div>
+            <h3>Отток, который не замечали</h3>
+          </div>
+          <div class="reveal">
+            <div class="row"><b>Задача</b>Net Revenue Retention упал до 88% — компания росла «входом», теряя базу.</div>
+            <div class="row"><b>Решение</b>Воронка удержания: 9 контрольных точек между 30-м и 180-м днём; переподчинение customer success напрямую CEO.</div>
+            <div class="row"><b>Результат</b><span class="num">NRR 104%</span> за два квартала; CAC-период окупаемости −31 день.</div>
+          </div>
+        </div>
+        <div class="case reveal">
+          <div>
+            <div class="tag">Ритейл · 40 точек</div>
+            <h3>Кассовый разрыв в сезон</h3>
+          </div>
+          <div class="reveal">
+            <div class="row"><b>Задача</b>Пик сезона сорван: закупки вперёд, деньги в дебиторке, поставщики на предоплате.</div>
+            <div class="row"><b>Решение</b>13-недельный cash-flow по неделям; реструктуризация 3 контрактов; стоп-лист закупок на 21 день.</div>
+            <div class="row"><b>Результат</b><span class="num">−18% издержек</span> оборотного капитала за квартал; сезон закрыт без кассового разрыва.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Testimonials (4 отзыва, без имён известных лиц) -->
+  <section id="testimonials" style="background:var(--navy-2)">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Отзывы</span>
+        <h2>Что говорят после шести месяцев работы</h2>
+        <p>Имена и должности — с разрешения клиентов. Компании не названы по условиям NDA.</p>
+      </div>
+      <div class="tgrid">
+        <div class="tq reveal">
+          <p>«Я пришёл за стратегией, а унёс решение, которое откладывал полтора года. Сессия не про план — она про то, что я наконец сделал то, что знал, но не делал».</p>
+          <div class="who">
+            <div class="av">АК</div>
+            <div><b>Анна К.</b><span>CEO, промышленный холдинг</span><span class="logo-t">NDA</span></div>
+          </div>
+        </div>
+        <div class="tq reveal t2">
+          <p>«После третьей встречи я остановил два проекта, которые «вот-вот выстрелят» уже второй год. Через квартал освободившиеся люди дали рост в основном продукте».</p>
+          <div class="who">
+            <div class="av t2">МС</div>
+            <div><b>Михаил С.</b><span>COO, enterprise SaaS</span><span class="logo-t">NDA</span></div>
+          </div>
+        </div>
+        <div class="tq reveal">
+          <p>«Самое ценное — не ответы, а вопросы, после которых неудобно. Именно они и оказались про деньги, а не про «развитие». Рекомендую тем, кто готов слышать неприятное».</p>
+          <div class="who">
+            <div class="av">ДР</div>
+            <div><b>Дмитрий Р.</b><span>основатель, ритейл</span><span class="logo-t">NDA</span></div>
+          </div>
+        </div>
+        <div class="tq reveal t2">
+          <p>«Полгода назад я был уверен, что проблема в команде. Оказалось — в том, как я ставлю задачу. Через месяц после сессии мы закрыли два квартала плана, которые до этого не закрывали ни разу».</p>
+          <div class="who">
+            <div class="av">ЕС</div>
+            <div><b>Елена С.</b><span>CEO, логистика</span><span class="logo-t">NDA</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CTA -->
+  <section id="cta">
+    <div class="wrap">
+      <div class="cta-bg reveal">
+        <div class="cta-grid">
+          <div>
+            <span class="kicker">Следующий шаг</span>
+            <h2>Готовы вывести бизнес на новый этап?</h2>
+            <p>Первая встреча — 60 минут, без оплаты и без продажи. Разберём одну задачу, которая тормозит рост прямо сейчас. Если после неё не будет ясности — расстаёмся без обязательств.</p>
+          </div>
+          <form class="form" action="#" method="post" novalidate>
+            <input type="text" name="name" placeholder="Имя" autocomplete="name" required>
+            <input type="text" name="company" placeholder="Компания" autocomplete="organization">
+            <input type="email" name="email" placeholder="Email" autocomplete="email" required>
+            <textarea name="message" placeholder="Что тормозит рост сейчас?"></textarea>
+            <button type="submit" class="btn btn-primary">Отправить запрос</button>
+            <p class="note">Отвечу в течение одного рабочего дня. Данные не передаются третьим лицам.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#hero" class="brand">Serafim Patseruk<span>.</span></a>
+      <div class="links">
+        <a href="mailto:serafim@strategy.example">serafim@strategy.example</a>
+        <a href="tel:+79000000000">+7 900 000-00-00</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+    <p class="copyright">© 2025 Серафим Пацерук. Все права защищены.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal, .card, .tq');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+    });
+  },{threshold:.18});
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
